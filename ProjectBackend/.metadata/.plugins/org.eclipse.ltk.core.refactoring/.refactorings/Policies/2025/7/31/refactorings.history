@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;Policy.java&apos; to &apos;HospitalAdmin/src/main/java/training.iqgateway.entities&apos;&#x0D;&#x0A;- Original project: &apos;Policies&apos;&#x0D;&#x0A;- Destination element: &apos;HospitalAdmin/src/main/java/training.iqgateway.entities&apos;&#x0D;&#x0A;- Original element: &apos;training.iqgateway.entity.Policy.java&apos;" description="Copy compilation unit" destination="=HospitalAdmin/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;training.iqgateway.entities" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;training.iqgateway.entity{Policy.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1753938814885" units="1" version="1.0"/>
+</session>

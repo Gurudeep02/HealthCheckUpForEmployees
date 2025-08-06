@@ -1,0 +1,48 @@
+package training.iqgateway.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.servlet.http.HttpSession;
+import training.iqgateway.entity.Employee;
+import training.iqgateway.entity.LoginRequest;
+
+@RestController
+@RequestMapping("/authenticate")
+public class LoginController {
+	
+	@Autowired
+	UserController userController;
+	
+	@PostMapping("/login")
+	public ResponseEntity<?> authenticate(@RequestBody LoginRequest loginRequest,HttpSession session) {
+		
+		ResponseEntity<?> object = userController.getUserDetails(loginRequest.getEmail(), loginRequest.getPassword());
+		
+		if (object.getStatusCode().is2xxSuccessful()) {
+			if (object.getBody() instanceof Employee) {
+			    Employee employee = (Employee) object.getBody();
+			    session.setAttribute("employee", employee);
+			    // Add role manually
+			    Map<String, Object> employeeResponse = new HashMap<>();
+			    employeeResponse.putAll(new ObjectMapper().convertValue(employee, Map.class));
+			    employeeResponse.put("role", "employee");
+			    return ResponseEntity.ok(employeeResponse);
+			}
+
+		} else {
+			return ResponseEntity.status(object.getStatusCode()).body("Authentication failed");
+		}
+	}
+	
+	@PostMapping("/logout")
+	public ResponseEntity<?> logoutFunction(HttpSession session){
+		userController.logoutUser(session);
+		return  ResponseEntity.ok("Logout Succesfull");
+	}
+	
+}

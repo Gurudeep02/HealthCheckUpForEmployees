@@ -1,0 +1,25 @@
+package training.iqgateway.service;
+
+import org.springframework.stereotype.Service;
+
+import training.iqgateway.entity.Notification;
+import training.iqgateway.repository.NotificationRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+
+@Service
+public class NotificationService {
+    @Autowired
+    private NotificationRepository notificationRepository;
+
+//    public Notification createNotification(Notification notif) {
+//        notif.setCreatedAt(java.time.ZonedDateTime.now());
+//        notif.setRead(false);
+//        return notificationRepository.save(notif);
+//    }
+
+    public List<Notification> getNotificationsForEmployee(String employeeId) {
+        return notificationRepository.findByEmployeeIdOrderByCreatedAtDesc(employeeId);
+    }
+}

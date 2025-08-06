@@ -1,0 +1,109 @@
+package training.iqgateway.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import training.iqgateway.entity.Appointment;
+import training.iqgateway.entity.Employee;
+import training.iqgateway.entity.HealthCard;
+import training.iqgateway.entity.HealthRecord;
+import training.iqgateway.entity.HospitalAdmin;
+import training.iqgateway.service.EmployeeService;
+
+@RestController
+@RequestMapping("/employee")
+public class EmployeeController {
+
+	@Autowired
+	EmployeeService employeeService;
+	
+	@GetMapping("/getAppointments/{employeeId}")
+	public List<Appointment> getAppointmentsByEmployeeId(@PathVariable String employeeId) {
+		return employeeService.getAppointmentsByEmployeeId(employeeId);
+	}
+	
+	@GetMapping("/getAllHospitals/{policyId}")
+	public List<HospitalAdmin> getAllHospitalByPolicyId(@PathVariable String policyId) {
+		return employeeService.getAllHospitalByPolicyId(policyId);
+	}
+	
+	@GetMapping("/getAppointment/{appointmentId}")
+	public Appointment getAppointment(@PathVariable String appointmentId) {
+	
+		return employeeService.getAppointmentById(appointmentId);
+	}
+	
+	@GetMapping("/changeStatusOfAppointment/{appointmentId}/{newStatus}/{historyStatus}/{updatedBy}/{reason}")
+	public Appointment changeStatusOfAppointment(
+			@PathVariable String appointmentId, 
+			@PathVariable String newStatus,
+			@PathVariable String historyStatus,
+			@PathVariable String updatedBy, 
+			@PathVariable String reason) {
+		
+		return employeeService.changeStatusOfAppointment(appointmentId, newStatus, historyStatus, updatedBy, reason);
+	}
+	
+	@GetMapping("/getHealthCard/{healthCardId}")
+	public HealthCard.Document getHealthCard(@PathVariable("healthCardId") String healthCardId) {
+		return employeeService.getDocuments(healthCardId);
+	}
+	
+	@GetMapping("/getHealthRecord/{employeeId}")
+	public List<HealthRecord> getHealthRecord(@PathVariable("employeeId") String employeeId) {
+		return employeeService.getAllHealthRecordsByEmployeeId(employeeId);
+	}
+	
+	@GetMapping("/getAllAppointmentsByHealthCardId/{healthCardId}/{year}")
+	public List<Appointment> getAllAppointmentsByHealthCardId(@PathVariable("healthCardId") String healthCardId,@PathVariable("year") int year) {
+		return employeeService.getAllAppointmentsByHealthCardAndByYear(healthCardId, year);
+	}
+	
+	@GetMapping("/getAllAppointmentsByEmployeeIdAndByYear/{employeeId}/{year}")
+	public List<Appointment> getAllAppointmentsByEmployeeIdAndByYear(@PathVariable String employeeId, @PathVariable int year) {
+		return employeeService.getAllAppointmentsByEmployeeIdAndByYear(employeeId, year);
+	}
+	
+	@GetMapping("/getEmployeeByEmail/{email}")
+	public Employee getEmployeeByEmail(@PathVariable String email) {
+		return employeeService.getEmployeeByEmail(email);
+	}
+	
+	@PostMapping("/addAppointment/{hospitalId}/{employeeId}")
+	public Appointment addAppointment(@RequestBody Appointment appointment, @PathVariable("hospitalId") String hospitalId, @PathVariable("employeeId") String employeeId) {
+		return employeeService.addAppointment(appointment, hospitalId, employeeId);
+	}
+	
+	@GetMapping("/getEmployeeById/{employeeId}")
+	public Employee getEmployeeById(@PathVariable String employeeId) {
+		return employeeService.getEmployeeById(employeeId);
+	}
+	
+	@PutMapping("/addPolicyToEmployee/{employeeId}")
+	public Employee addPolicyToEmployee(@PathVariable("employeeId") String employeeId, @RequestBody Employee.PolicyEntry policyEntry) {
+		return employeeService.addPolicyToEmployee(employeeId, policyEntry);
+	}
+	
+	
+	@GetMapping("/getAllEmployees")
+	public ResponseEntity<List<Employee>> getAllEmployee() {
+		return ResponseEntity.ok(employeeService.getAllEmployees());
+	}
+	
+	@PutMapping("/updateBooking/{appointmentId}/{bookingDate}/{bookingTime}")
+	public ResponseEntity<Appointment> updateBooking(@PathVariable String appointmentId, @PathVariable String bookingDate, @PathVariable String bookingTime) {
+		if(employeeService.updateBooking(appointmentId, bookingDate, bookingTime) == null) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(employeeService.updateBooking(appointmentId, bookingDate, bookingTime));
+	}
+}
